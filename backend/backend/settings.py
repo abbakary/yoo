@@ -58,5 +58,5 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [str(BASE_DIR / 'assets')]
+STATICFILES_DIRS = [str(BASE_DIR / 'assets'), str(BASE_DIR), str(BASE_DIR / 'js')]
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
