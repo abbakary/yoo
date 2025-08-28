@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Customer & Order Tracking System">
+    <meta name="keywords" content="tracking, customer search, order management">
+    <meta name="author" content="Tracking App">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/x-icon">
+    <title>Tracking System - Customer Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../assets/css/font-awesome.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/icofont.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/themify.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/flag-icon.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/feather-icon.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css">
+    <link id="color" rel="stylesheet" href="../assets/css/color-1.css" media="screen">
+    <link rel="stylesheet" type="text/css" href="../assets/css/responsive.css">
+    <style>
+      .order-status{padding:4px 10px;border-radius:16px;font-size:.8em;font-weight:600}
+      .status-pending{background:#fff3cd;color:#856404}
+      .status-in-progress{background:#d1ecf1;color:#0c5460}
+      .status-ready-for-departure{background:#d4edda;color:#155724}
+      .status-completed{background:#e2f5ea;color:#1e7e34}
+      .no-results{text-align:center;padding:40px;border:1px dashed #e9ecef;border-radius:12px;color:#6c757d}
+      .cursor-pointer{cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <div class="loader-wrapper"><div class="loader"><div class="loader4"></div></div></div>
+    <div class="tap-top"><i data-feather="chevrons-up"></i></div>
+    <div class="page-wrapper compact-wrapper" id="pageWrapper">
+      <div class="page-header">
+        <div class="header-wrapper row m-0">
+          <form class="form-inline search-full col" action="#" method="get">
+            <div class="form-group w-100">
+              <div class="Typeahead Typeahead--twitterUsers">
+                <div class="u-posRelative">
+                  <input class="demo-input Typeahead-input form-control-plaintext w-100" type="text" placeholder="Search customers..." name="q" autofocus>
+                  <div class="spinner-border Typeahead-spinner" role="status"><span class="sr-only">Loading...</span></div>
+                  <i class="close-search" data-feather="x"></i>
+                </div>
+                <div class="Typeahead-menu"></div>
+              </div>
+            </div>
+          </form>
+          <div class="header-logo-wrapper col-auto p-0">
+            <div class="logo-wrapper"><a href="index.html"><img class="img-fluid for-light" src="../assets/images/logo/logo_dark.png" alt=""><img class="img-fluid for-dark" src="../assets/images/logo/logo.png" alt=""></a></div>
+            <div class="toggle-sidebar"><i class="status_toggle middle sidebar-toggle" data-feather="align-center"></i></div>
+          </div>
+          <div class="left-header col-xxl-5 col-xl-6 col-lg-5 col-md-4 col-sm-3 p-0">
+            <div><a class="toggle-sidebar" href="#"><i class="iconly-Category icli"></i></a>
+              <div class="d-flex align-items-center gap-2 "><h4 class="f-w-600">Customer Search</h4></div>
+            </div>
+          </div>
+          <div class="nav-right col-xxl-7 col-xl-6 col-md-7 col-8 pull-right right-header p-0 ms-auto">
+            <ul class="nav-menus">
+              <li class="d-md-block d-none">
+                <div class="form search-form mb-0"><div class="input-group"><span class="input-icon"><svg><use href="../assets/svg/icon-sprite.svg#search-header"></use></svg><input class="w-100" type="search" placeholder="Search customers or orders" id="customerSearchInput"></span></div></div>
+              </li>
+              <li><div class="mode"><i class="moon" data-feather="moon"></i></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="page-body-wrapper">
+        <div class="sidebar-wrapper" sidebar-layout="stroke-svg">
+          <div>
+            <div class="logo-wrapper"><a href="index.html"><img class="img-fluid" src="../assets/images/logo/logo.png" alt=""></a><div class="toggle-sidebar"><i class="status_toggle middle sidebar-toggle" data-feather="grid"></i></div></div>
+            <div class="logo-icon-wrapper"><a href="index.html"><img class="img-fluid" src="../assets/images/logo/logo-icon.png" alt=""></a></div>
+            <nav class="sidebar-main">
+              <div class="left-arrow" id="left-arrow"><i data-feather="arrow-left"></i></div>
+              <div id="sidebar-menu">
+                <ul class="sidebar-links" id="simple-bar">
+                  <li class="back-btn"><a href="index.html"><img class="img-fluid" src="../assets/images/logo/logo-icon.png" alt=""></a><div class="mobile-back text-end"><span>Back</span><i class="fa fa-angle-right ps-2" aria-hidden="true"></i></div></li>
+                  <li class="sidebar-main-title"><div><h6>Main Menu</h6></div></li>
+                  <li class="sidebar-list"><a class="sidebar-link sidebar-title link-nav" href="index.html"><svg class="stroke-icon"><use href="../assets/svg/icon-sprite.svg#stroke-home"></use></svg><span>Dashboard</span></a></li>
+                  <li class="sidebar-list"><a class="sidebar-link sidebar-title active" href="#"><svg class="stroke-icon"><use href="../assets/svg/icon-sprite.svg#stroke-user"></use></svg><span>Customers</span></a>
+                    <ul class="sidebar-submenu"><li><a href="customer-registration.html">New Registration</a></li><li><a href="customer-list.html">View All</a></li><li><a href="customer-search.html" class="active">Search Customer</a></li></ul>
+                  </li>
+                  <li class="sidebar-list"><a class="sidebar-link sidebar-title" href="#"><svg class="stroke-icon"><use href="../assets/svg/icon-sprite.svg#stroke-board"></use></svg><span>Orders</span></a>
+                    <ul class="sidebar-submenu"><li><a href="order-create.html">Create Order</a></li><li><a href="order-list.html">View All Orders</a></li><li><a href="order-tracking.html">Track Orders</a></li></ul>
+                  </li>
+                  <li class="sidebar-list"><a class="sidebar-link sidebar-title" href="#"><svg class="stroke-icon"><use href="../assets/svg/icon-sprite.svg#stroke-charts"></use></svg><span>Analytics</span></a>
+                    <ul class="sidebar-submenu"><li><a href="analytics-overview.html">Overview</a></li><li><a href="analytics-performance.html">Performance Metrics</a></li><li><a href="analytics-customer.html">Customer Analytics</a></li><li><a href="analytics-service.html">Service Analytics</a></li><li><a href="analytics-revenue.html">Revenue Analysis</a></li></ul>
+                  </li>
+                  <li class="sidebar-list"><a class="sidebar-link sidebar-title" href="#"><svg class="stroke-icon"><use href="../assets/svg/icon-sprite.svg#stroke-file"></use></svg><span>Reports</span></a>
+                    <ul class="sidebar-submenu"><li><a href="reports-daily.html">Daily Reports</a></li><li><a href="reports-customer.html">Customer Reports</a></li><li><a href="reports-service.html">Service Reports</a></li><li><a href="reports-financial.html">Financial Reports</a></li><li><a href="reports-custom.html">Custom Reports</a></li></ul>
+                  </li>
+                  <li class="sidebar-main-title"><div><h6>System</h6></div></li>
+                  <li class="sidebar-list"><a class="sidebar-link sidebar-title" href="#"><svg class="stroke-icon"><use href="../assets/svg/icon-sprite.svg#stroke-setting"></use></svg><span>Settings</span></a>
+                    <ul class="sidebar-submenu"><li><a href="settings-general.html">General Settings</a></li><li><a href="settings-services.html">Service Configuration</a></li><li><a href="settings-users.html">User Management</a></li><li><a href="settings-backup.html">Backup & Restore</a></li></ul>
+                  </li>
+                </ul>
+              </div>
+              <div class="right-arrow" id="right-arrow"><i data-feather="arrow-right"></i></div>
+            </nav>
+          </div>
+        </div>
+        <div class="page-body">
+          <div class="container-fluid">
+            <div class="page-title">
+              <div class="row">
+                <div class="col-sm-6 ps-0"><h3>Search Customers</h3><p class="text-muted mb-0">Find customers, view profiles, manage orders</p></div>
+                <div class="col-sm-6 pe-0">
+                  <div class="text-end"><button class="btn btn-outline-primary" id="searchBtn"><i data-feather="search" class="me-1"></i>Search</button></div>
+                  <ol class="breadcrumb mt-2 justify-content-end">
+                    <li class="breadcrumb-item"><a href="index.html"><svg class="stroke-icon"><use href="../assets/svg/icon-sprite.svg#stroke-home"></use></svg></a></li>
+                    <li class="breadcrumb-item"><a href="#">Customers</a></li>
+                    <li class="breadcrumb-item active">Search</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="container-fluid">
+            <div class="row g-3 mb-3">
+              <div class="col-md-4"><button class="btn btn-light w-100" onclick="quickFilter('today')"><i data-feather="calendar" class="me-2"></i>Today's Customers</button></div>
+              <div class="col-md-4"><button class="btn btn-light w-100" onclick="quickFilter('active')"><i data-feather="activity" class="me-2"></i>Active Orders</button></div>
+              <div class="col-md-4"><button class="btn btn-light w-100" onclick="quickFilter('pending')"><i data-feather="check-circle" class="me-2"></i>Pending Departure</button></div>
+            </div>
+            <div id="searchResults"></div>
+          </div>
+        </div>
+        <footer class="footer"><div class="container-fluid"><div class="row"><div class="col-md-12 footer-copyright text-center"><p class="mb-0">Copyright 2024 © Tracking System All rights reserved.</p></div></div></div></footer>
+      </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="modal fade" id="customerDetailsModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-xl"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Customer Details</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="customerDetailsContent"></div></div></div></div>
+
+    <!-- Order Status Modal -->
+    <div class="modal fade" id="orderStatusModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Update Order Status</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="updateOrderId">
+          <div class="mb-3"><label class="form-label">New Status</label>
+            <select class="form-select" id="newStatus">
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="service-complete">Service Complete</option>
+              <option value="ready-for-departure">Ready for Departure</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="alert alert-success" id="completionAlert" style="display:none;">Completing this order will finalize duration and mark departure time.</div>
+          <div class="mb-3"><label class="form-label">Notes</label><textarea id="statusNotes" class="form-control" rows="3"></textarea></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button type="button" class="btn btn-primary" id="updateStatusBtn">Update</button></div>
+      </div></div>
+    </div>
+
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/icons/feather-icon/feather.min.js"></script>
+    <script src="../assets/js/icons/feather-icon/feather-icon.js"></script>
+    <script src="../assets/js/scrollbar/simplebar.js"></script>
+    <script src="../assets/js/scrollbar/custom.js"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/sidebar-menu.js"></script>
+    <script src="../assets/js/sidebar-pin.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="tracking-system.js"></script>
+    <script src="error-handling.js"></script>
+    <script src="customer-search.js"></script>
+    <script>$(function(){ if (typeof feather!=='undefined') feather.replace(); });</script>
+  </body>
+</html>
