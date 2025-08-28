@@ -383,13 +383,12 @@
 
     // View order details
     window.viewOrder = function(orderId) {
-        window.location.href = `order-tracking.html?orderId=${orderId}`;
+        window.location.href = `/orders/tracking/?orderId=${orderId}`;
     };
 
     // Edit order
     window.editOrder = function(orderId) {
-        // For now, redirect to order tracking with edit mode
-        window.location.href = `order-tracking.html?orderId=${orderId}&mode=edit`;
+        window.location.href = `/orders/tracking/?orderId=${orderId}&mode=edit`;
     };
 
     // Update order status

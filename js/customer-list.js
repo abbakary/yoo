@@ -388,18 +388,17 @@
 
     // View customer details
     window.viewCustomer = function(customerId) {
-        window.location.href = `customer-search.html?customerId=${customerId}`;
+        window.location.href = `/customers/search/?customerId=${customerId}`;
     };
 
     // Edit customer
     window.editCustomer = function(customerId) {
-        // For now, redirect to customer search with edit mode
-        window.location.href = `customer-search.html?customerId=${customerId}&mode=edit`;
+        window.location.href = `/customers/search/?customerId=${customerId}&mode=edit`;
     };
 
     // Create order for customer
     window.createOrder = function(customerId) {
-        window.location.href = `order-create.html?customerId=${customerId}`;
+        window.location.href = `/orders/create/?customerId=${customerId}`;
     };
 
     // Export customers
