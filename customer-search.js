@@ -426,7 +426,7 @@
     function createNewOrderForCustomer() {
         if (currentCustomer) {
             $('#customerDetailsModal').modal('hide');
-            window.location.href = `order-create.html?customerId=${currentCustomer.id}`;
+            window.location.href = `/orders/create/?customerId=${currentCustomer.id}`;
         }
     }
 
