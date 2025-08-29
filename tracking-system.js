@@ -64,6 +64,10 @@ var TrackingSystem = (function() {
             this.address = data.address || '';
             this.customerType = data.customerType;
             this.notes = data.notes || '';
+            this.organizationName = data.organizationName || '';
+            this.taxNumber = data.taxNumber || '';
+            this.personalSubType = data.personalSubType || '';
+            this.customerStatus = data.customerStatus || 'active';
             this.vehicles = data.vehicles || [];
             this.createdAt = data.createdAt || new Date().toISOString();
             this.updatedAt = data.updatedAt || new Date().toISOString();
@@ -91,6 +95,10 @@ var TrackingSystem = (function() {
                 address: this.address,
                 customerType: this.customerType,
                 notes: this.notes,
+                organizationName: this.organizationName,
+                taxNumber: this.taxNumber,
+                personalSubType: this.personalSubType,
+                customerStatus: this.customerStatus,
                 vehicles: this.vehicles,
                 createdAt: this.createdAt,
                 updatedAt: this.updatedAt,
@@ -108,7 +116,7 @@ var TrackingSystem = (function() {
             this.customerName = data.customerName;
             this.orderType = data.orderType; // 'sales' or 'service'
             this.serviceType = data.serviceType; // 'tire-sales', 'car-service', etc.
-            this.status = data.status || 'pending';
+            this.status = data.status || 'created';
             this.priority = data.priority || 'normal'; // 'low', 'normal', 'high', 'urgent'
             this.description = data.description || '';
             this.estimatedCompletion = data.estimatedCompletion || '';
