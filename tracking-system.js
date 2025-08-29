@@ -43,6 +43,12 @@ var TrackingSystem = (function() {
                 icon: 'help-circle',
                 color: '#ffc107',
                 fields: ['inquiry_details']
+            },
+            'consultation': {
+                label: 'Consultation',
+                icon: 'message-square',
+                color: '#ffc107',
+                fields: ['inquiry_details']
             }
         },
         customerTypes: ['personal', 'government', 'ngo', 'company', 'bodaboda']
