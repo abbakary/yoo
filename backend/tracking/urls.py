@@ -6,6 +6,7 @@ urlpatterns = [
     path('customers/register/', views.CustomerRegistrationView.as_view(), name='customer_register'),
     path('customers/list/', views.CustomerListView.as_view(), name='customer_list'),
     path('customers/search/', views.CustomerSearchView.as_view(), name='customer_search'),
+    path('customers/manage/', views.CustomerManagerView.as_view(), name='customer_manage'),
     path('orders/create/', views.OrderCreateView.as_view(), name='order_create'),
     path('orders/list/', views.OrderListView.as_view(), name='order_list'),
     path('orders/tracking/', views.OrderTrackingView.as_view(), name='order_tracking'),
