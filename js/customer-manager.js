@@ -6,13 +6,13 @@
   const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
 
   function load(){
-    state.all = TrackingSystem.getAllCustomers().map(c=>({ status:'active', ...c }));
+    state.all = TrackingSystem.getAllCustomers().map(c=>({ status:'active', ...c, customerType: normalizeType(c.customerType) }));
     applyFilters();
   }
 
   function applyFilters(){
     const q = $('#searchInput').value.trim().toLowerCase();
-    const type = $('#filterType').value;
+    const type = normalizeType($('#filterType').value);
     const status = $('#filterStatus').value;
     state.filtered = state.all.filter(c=>{
       const matchesQ = !q || [c.name,c.phone,c.email,c.id].some(v=> (v||'').toString().toLowerCase().includes(q));
@@ -100,7 +100,7 @@
   }
 
   function orderOptions(cur){
-    const statuses = ['pending','in-progress','service-complete','ready-for-departure','completed','cancelled'];
+    const statuses = ['created','assigned','in-progress','completed','cancelled'];
     return statuses.map(s=>`<option value='${s}' ${s===cur?'selected':''}>${s}</option>`).join('');
   }
 
@@ -131,6 +131,14 @@
     ]);
     const csv = [headers, ...rows].map(r=> r.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], {type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='customers.csv'; a.click();
+  }
+
+  function normalizeType(t){
+    if(!t) return '';
+    const x = String(t).toLowerCase();
+    if(x==='business') return 'company';
+    if(x==='boda-boda' || x==='boda' || x==='boda_boda') return 'bodaboda';
+    return x;
   }
 
   // Events
