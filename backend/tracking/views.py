@@ -12,6 +12,9 @@ class CustomerListView(TemplateView):
 class CustomerSearchView(TemplateView):
     template_name = 'customer-search.html'
 
+class CustomerManagerView(TemplateView):
+    template_name = 'customer-manager.html'
+
 class OrderCreateView(TemplateView):
     template_name = 'order-create.html'
 
