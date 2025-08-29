@@ -348,7 +348,7 @@
                 }).then((result) => {
                     if (result.isConfirmed) {
                         // Redirect to order creation with customer pre-selected
-                        window.location.href = `order-create.html?customerId=${customerCode}`;
+                        window.location.href = `/orders/create/?customerId=${customerCode}`;
                     } else {
                         // Reset form for new registration
                         resetForm();

@@ -16,6 +16,8 @@ var TrackingSystem = (function() {
             settings: 'trackingSystem_settings'
         },
         orderStatuses: {
+            'created': { label: 'Created', color: '#6c757d', icon: 'plus-circle' },
+            'assigned': { label: 'Assigned', color: '#0d6efd', icon: 'user' },
             'pending': { label: 'Pending', color: '#ffc107', icon: 'clock' },
             'in-progress': { label: 'In Progress', color: '#17a2b8', icon: 'play-circle' },
             'service-complete': { label: 'Service Complete', color: '#fd7e14', icon: 'check-circle' },
@@ -41,9 +43,15 @@ var TrackingSystem = (function() {
                 icon: 'help-circle',
                 color: '#ffc107',
                 fields: ['inquiry_details']
+            },
+            'consultation': {
+                label: 'Consultation',
+                icon: 'message-square',
+                color: '#ffc107',
+                fields: ['inquiry_details']
             }
         },
-        customerTypes: ['personal', 'business', 'government', 'ngo', 'boda-boda']
+        customerTypes: ['personal', 'government', 'ngo', 'company', 'bodaboda']
     };
 
     // Data Models
@@ -56,6 +64,10 @@ var TrackingSystem = (function() {
             this.address = data.address || '';
             this.customerType = data.customerType;
             this.notes = data.notes || '';
+            this.organizationName = data.organizationName || '';
+            this.taxNumber = data.taxNumber || '';
+            this.personalSubType = data.personalSubType || '';
+            this.customerStatus = data.customerStatus || 'active';
             this.vehicles = data.vehicles || [];
             this.createdAt = data.createdAt || new Date().toISOString();
             this.updatedAt = data.updatedAt || new Date().toISOString();
@@ -83,6 +95,10 @@ var TrackingSystem = (function() {
                 address: this.address,
                 customerType: this.customerType,
                 notes: this.notes,
+                organizationName: this.organizationName,
+                taxNumber: this.taxNumber,
+                personalSubType: this.personalSubType,
+                customerStatus: this.customerStatus,
                 vehicles: this.vehicles,
                 createdAt: this.createdAt,
                 updatedAt: this.updatedAt,
@@ -100,7 +116,7 @@ var TrackingSystem = (function() {
             this.customerName = data.customerName;
             this.orderType = data.orderType; // 'sales' or 'service'
             this.serviceType = data.serviceType; // 'tire-sales', 'car-service', etc.
-            this.status = data.status || 'pending';
+            this.status = data.status || 'created';
             this.priority = data.priority || 'normal'; // 'low', 'normal', 'high', 'urgent'
             this.description = data.description || '';
             this.estimatedCompletion = data.estimatedCompletion || '';
@@ -544,7 +560,7 @@ var TrackingSystem = (function() {
                 name: 'Safari Auto Services',
                 phone: '+256702345678',
                 email: 'info@safariuato.com',
-                customerType: 'business',
+                customerType: 'company',
                 address: 'Industrial Area, Kampala'
             },
             {

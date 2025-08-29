@@ -420,13 +420,13 @@
 
     // Create new order for customer
     window.createOrderForCustomer = function(customerId) {
-        window.location.href = `customer-registration.html?customerId=${customerId}`;
+        window.location.href = `/orders/create/?customerId=${customerId}`;
     };
 
     function createNewOrderForCustomer() {
         if (currentCustomer) {
             $('#customerDetailsModal').modal('hide');
-            window.location.href = `order-create.html?customerId=${currentCustomer.id}`;
+            window.location.href = `/orders/create/?customerId=${currentCustomer.id}`;
         }
     }
 
