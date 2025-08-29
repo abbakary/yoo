@@ -31,7 +31,8 @@
       .step-title{font-size:1.5em;font-weight:600;color:#2c3e50;margin-bottom:25px}
       .form-label{font-weight:500;color:#495057}.form-control,.form-select{border-radius:8px;border:1px solid #ced4da;padding:10px 15px}
       .form-control:focus,.form-select:focus{border-color:#667eea;box-shadow:0 0 0 .25rem rgba(102,126,234,.25)}
-      .step-buttons{display:flex;justify-content:space-between;margin-top:30px}
+      .step-buttons{display:flex;justify-content:space-between;margin-top:30px;gap:12px}
+      @media (max-width:576px){.step-buttons{flex-direction:column}.step-buttons .btn{width:100%}}
       .btn-primary{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border:none}
       .service-intent-card{border:1px solid #e9ecef;border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:all .3s}
       .service-intent-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
@@ -154,7 +155,7 @@
                   <h4 class="step-title">Step 1: Basic Customer Information</h4>
                   <div class="row">
                     <div class="col-md-6 mb-3"><label for="fullName" class="form-label">Full Name</label><input type="text" class="form-control" id="fullName" required><div class="invalid-feedback">Please enter a full name.</div></div>
-                    <div class="col-md-6 mb-3"><label for="phoneNumber" class="form-label">Phone Number</label><input type="tel" class="form-control" id="phoneNumber" placeholder="+255 xxx xxx xxx" required><div class="invalid-feedback">Please enter a valid phone number.</div></div>
+                    <div class="col-md-6 mb-3"><label for="phoneNumber" class="form-label">Phone Number</label><input type="tel" class="form-control" id="phoneNumber" placeholder="+255 xxx xxx xxx" inputmode="tel" maxlength="20" required><div class="invalid-feedback">Please enter a valid phone number.</div></div>
                   </div>
                   <div class="row">
                     <div class="col-md-6 mb-3"><label for="emailAddress" class="form-label">Email Address (Optional)</label><input type="email" class="form-control" id="emailAddress"></div>
@@ -185,7 +186,7 @@
                 </div>
                 <div id="step4" class="step-content">
                   <h4 class="step-title">Step 4: Details & Review</h4>
-                  <div class="mb-3"><label for="customerType" class="form-label">Customer Type</label><select class="form-select" id="customerType" required><option value="">Select customer type...</option><option value="personal">Personal</option><option value="bodaboda">Bodaboda</option><option value="government">Government</option><option value="ngo">NGO</option><option value="private-company">Private Company</option></select><div class="invalid-feedback">Please select a customer type.</div></div>
+                  <div class="mb-3"><label for="customerType" class="form-label">Customer Type</label><select class="form-select" id="customerType" required><option value="">Select customer type...</option><option value="personal">Personal</option><option value="bodaboda">Bodaboda</option><option value="government">Government</option><option value="ngo">NGO</option><option value="company">Private Company</option></select><div class="invalid-feedback">Please select a customer type.</div></div>
                   <div id="organizationFields"><div class="row"><div class="col-md-6 mb-3"><label for="organizationName" class="form-label">Organization Name</label><input type="text" class="form-control" id="organizationName"><div class="invalid-feedback">Organization name is required.</div></div><div class="col-md-6 mb-3"><label for="taxNumber" class="form-label">Tax Number</label><input type="text" class="form-control" id="taxNumber"><div class="invalid-feedback">Tax number is required.</div></div></div></div>
                   <div id="personalFields"><label class="form-label">Sub-type</label><div class="d-flex gap-3"><div class="form-check"><input class="form-check-input" type="radio" name="personalSubType" id="owner" value="owner" checked><label class="form-check-label" for="owner">Owner</label></div><div class="form-check"><input class="form-check-input" type="radio" name="personalSubType" id="driver" value="driver"><label class="form-check-label" for="driver">Driver</label></div></div></div>
                   <div class="step-buttons"><button type="button" class="btn btn-outline-secondary prev-btn" data-target="step2" id="prevFromStep4"><i data-feather="arrow-left" class="me-2"></i>Previous</button><button type="submit" class="btn btn-primary">Complete Registration</button></div>
@@ -214,6 +215,7 @@
     <script src="{% static 'error-handling.js' %}"></script>
     <script>
       $(document).ready(function() {
+        $('#phoneNumber').on('input', function(){ this.value = this.value.replace(/[^+\d\s-]/g,''); });
         let currentStep = 1; const totalSteps = 4;
         function goToStep(step){$('.step-content').removeClass('active');$('#step'+step).addClass('active');const p=(step/totalSteps)*100;$('#registrationProgressBar').css('width',p+'%').text(`Step ${step} of ${totalSteps}`);currentStep=step;}
         function validateStep(step){let ok=true; $(`#step${step} [required]`).each(function(){const f=$(this).siblings('.invalid-feedback'); if(!$(this).val()){ $(this).addClass('is-invalid'); if(f.length){f.text('Please fill out this field.').show();} ok=false;} else {$(this).removeClass('is-invalid'); if(f.length){f.hide();}}}); return ok;}
@@ -223,8 +225,8 @@
         $('#step3 .service-intent-card[data-service-type]').on('click', function(){ $('#step3 .service-intent-card').removeClass('selected'); $(this).addClass('selected'); $('#serviceType').val($(this).data('service-type')).removeClass('is-invalid').siblings('.invalid-feedback').hide();});
         $('#nextToStep4').on('click', function(){ if(!$('#serviceType').val()){ $('#serviceTypeFeedback').text('Please select a service type.').show(); return;} goToStep(4); });
         $('.prev-btn').on('click', function(){ const t=$(this).data('target').replace('step',''); goToStep(parseInt(t));});
-        $('#customerType').on('change', function(){ const t=$(this).val(); const org=['government','ngo','private-company']; if(org.includes(t)){ $('#organizationFields').show(); $('#personalFields').hide(); $('#organizationName, #taxNumber').prop('required', true);} else if(t==='personal'){ $('#organizationFields').hide(); $('#personalFields').show(); $('#organizationName, #taxNumber').prop('required', false);} else { $('#organizationFields, #personalFields').hide(); $('#organizationName, #taxNumber').prop('required', false);} });
-        $('#registrationForm').on('submit', function(e){ e.preventDefault(); if(!validateStep(4)) return; const data={ name: $('#fullName').val(), phone: $('#phoneNumber').val(), email: $('#emailAddress').val(), address: $('#address').val(), notes: $('#notes').val(), customerType: $('#customerType').val() };
+        $('#customerType').on('change', function(){ const t=$(this).val(); const org=['government','ngo','company']; if(org.includes(t)){ $('#organizationFields').show(); $('#personalFields').hide(); $('#organizationName, #taxNumber').prop('required', true);} else if(t==='personal'){ $('#organizationFields').hide(); $('#personalFields').show(); $('#organizationName, #taxNumber').prop('required', false);} else { $('#organizationFields, #personalFields').hide(); $('#organizationName, #taxNumber').prop('required', false);} });
+        $('#registrationForm').on('submit', function(e){ e.preventDefault(); if(!validateStep(4)) return; const data={ name: $('#fullName').val(), phone: $('#phoneNumber').val().replace(/\s+/g,''), email: $('#emailAddress').val(), address: $('#address').val(), notes: $('#notes').val(), customerType: $('#customerType').val() };
           const result = TrackingSystem.createCustomer(data); if(result && result.success){ const cid=result.customer.id; alert('Customer registered successfully!'); window.location.href = "{% url 'order_create' %}?customerId="+encodeURIComponent(cid); } else { showUserMessage(result && result.error ? result.error : 'Failed to register customer','error'); }
         });
         if (typeof feather!=='undefined') feather.replace();
